@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 18 · Mara and the Report on the Table</title>
+<meta name="description" content="The Final Project">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 18</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 18</p><h1>Mara and the Report on the Table</h1><p class="sub">The Final Project</p><p class="meta">549 words &middot; about 3 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>This is the last story in the series. It does not introduce a new attack. It introduces the hardest audience in incident response: people who were not there and must decide what to do next.</p>
+<h2>WEDNESDAY, 2 DECEMBER · 9:30 AM</h2>
+<h3>Three messages before coffee</h3>
+<p>The first message was from Naga. The university that had sighted the attacker&#x27;s address had found the same trick in its own Accounting office: a lookalike supplier, a zip, a shortcut. Their isolation came in time. They had two new indicators to share and one sentence that Mara printed and pinned to the wall: &quot;Your path-based indicator matched. Thank you.&quot;</p>
+<p>The second was from Arnel, who had gone back through the proxy logs one more time. On Friday, 13 November, at 4:02 PM, fifteen minutes after Noel, the cashier had opened the same attachment. Her computer downloaded the same script and the same loader. Then Microsoft Defender stopped it in under ten seconds.</p>
+<p>&quot;So why did it stop on her PC and not on Noel&#x27;s?&quot; Dr. Aquino asked.</p>
+<p>Arnel showed him the answer. Noel&#x27;s antivirus had not updated in twenty-one days. The Finance network had been moved to a new VLAN in October, and nobody had added it to the proxy exception for updates. The defense existed. It simply could not reach FIN-WS-07.</p>
+<p>The third message came from Atty. Sevilla. The National Privacy Commission had acknowledged the notification and asked four precise questions. And a parent had called: an SMS signed &quot;SBC Scholarship Office&quot; had asked for a five-hundred-peso re-verification fee. The parent had paid. The message knew the student&#x27;s full name and student number.</p>
+<h2>WEDNESDAY, 2 DECEMBER · 2:00 PM</h2>
+<h3>The assignment</h3>
+<p>Dr. Aquino closed his office door. &quot;The Board meets on the eighteenth. They will ask three things: what happened, whether it is over, and what it will cost to stop it from happening again. They will not read Volatility output. They will read the first page.&quot;</p>
+<p>&quot;And the NPC wants a full report,&quot; Atty. Sevilla added. &quot;With evidence. Including how we reached the minors and the families with no signal.&quot;</p>
+<p>Mara looked at her folders. A case workbook from October. A playbook from the Friday night. A memory triage, a disk examination, a merged timeline of forty-one events, a MISP event, a lessons-learned report, three notices. Six weeks of work, in six formats, written for six different readers. &quot;Everything is here,&quot; she said. &quot;It just isn&#x27;t one story yet.&quot;</p>
+<p>&quot;Then make it one,&quot; said Dr. Aquino. &quot;Facts with sources. One time zone. Plain words on the first page. And when the Board asks you a question you did not expect, answer it from the evidence, or say you do not know and when you will.&quot;</p>
+<h2>YOUR TURN — BEFORE YOU START THE FINAL PROJECT</h2>
+<ol start="1"><li>CASH-PC-02 was protected and FIN-WS-07 was not. Does that change your root cause from Week 15? How?</li><li>The scam SMS used leaked data. What does that mean for your privacy section and your notices?</li><li>Write the first sentence of your executive summary now. Keep it; revise it last.</li><li>Which three numbers would you put on the first slide for the Board?</li><li>Which question from the Board do you fear most? Write your evidence-based answer. All people, accounts and organizations in this story are fictional.</li></ol></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">The cashier opened the same attachment fifteen minutes after Noel, and Defender stopped it in under ten seconds. Why did it not stop on FIN-WS-07?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Defender had been switched off on that machine</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Its antivirus had not updated for twenty-one days, because a VLAN move left it outside the proxy exception</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The Finance server blocked the antivirus from scanning</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Noel&#x27;s version of the loader was newer and not yet detected</span></button></li></ul><p class="why"><b>Why:</b> “The defense existed. It simply could not reach FIN-WS-07.” An October network change quietly cut one subnet off from updates, and nobody noticed until a forensic review six weeks later.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">How should that finding change the root cause written in Week 15?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>It replaces the root cause, since the real fault was the antivirus vendor</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>It removes the gateway from the root cause, since Defender could have caught it</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>It confirms that user error was the root cause after all</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>It adds a missing control: change management, because a network change silently disabled a defense</span></button></li></ul><p class="why"><b>Why:</b> The comparison between the two machines isolates the variable. Everything else was equal; the difference was an unmanaged consequence of a VLAN move — a condition, and therefore fixable.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">A parent paid five hundred pesos to an SMS signed “SBC Scholarship Office” that knew the student&#x27;s full name and number. What does this tell the college?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The breach was larger than the firewall logs showed</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Leaked data is already being used for fraud, so notices must warn people what to expect and how to verify</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The attackers have regained access to the Registrar&#x27;s systems</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The notification to the NPC must be withdrawn and refiled</span></button></li></ul><p class="why"><b>Why:</b> This is the harm the privacy section exists to prevent. A notice that says only what happened is not enough; it must say what the recipient will see next and how to check whether a message is genuine.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">Dr. Aquino said the Board “will not read Volatility output. They will read the first page.” What does that demand of the final report?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Only the three numbers the Board asked for</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Plain words on the first page, facts with sources, one time zone throughout</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>A presentation instead of a written report</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>A shorter report with the technical findings removed</span></button></li></ul><p class="why"><b>Why:</b> Six weeks of work existed in six formats for six readers. Nothing is deleted; it is made into one story, so a reader who was not there can follow it and decide.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">What did Dr. Aquino tell Mara to do when the Board asks a question she did not expect?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>Answer from the evidence, or say she does not know and when she will</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Defer the question to the Data Protection Officer</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>Refer the Board to the technical appendix</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Give the most likely answer and correct it later if needed</span></button></li></ul><p class="why"><b>Why:</b> The same discipline as the NPC filing and the MISP event: say what the evidence supports, mark plainly what is unknown, and commit to a date. Credibility comes from the boundary being honest, not from having every answer.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-17.html"><span class="lbl">Previous</span>Mara&#x27;s Casebook: Final Exam Study Guide</a><span class="sp"></span></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 15 · Mara and the Lessons Nobody Wanted to Hear</title>
+<meta name="description" content="Post-Incident Analysis and Threat-Intelligence Sharing">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 15</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 15</p><h1>Mara and the Lessons Nobody Wanted to Hear</h1><p class="sub">Post-Incident Analysis and Threat-Intelligence Sharing</p><p class="meta">998 words &middot; about 6 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>Payroll went out on time. The college did not pay. Two weeks later, the people who lived through Friday night sit in one room to decide what it meant. As you read, notice when the conversation is about people and when it is about conditions, and which of the two leads anywhere useful.</p>
+<h2>FRIDAY, 27 NOVEMBER · 2:00 PM</h2>
+<h3>The room</h3>
+<p>Dr. Aquino had booked the AVR, not his office, because he wanted the meeting to feel like work, not a hearing. On the screen was Mara&#x27;s merged timeline: forty-one events from 3:41 PM to 8:14 PM, every one with a source.</p>
+<p>Mr. Balmores, Head of Finance, spoke first. &quot;We all know how it started. Someone opened an attachment they should not have opened.&quot;</p>
+<p>Noel looked at the table. Nobody looked at Noel.</p>
+<p>&quot;That is one way to write it,&quot; Mara said. &quot;Here is another. The email came from a domain one hyphen away from a supplier Finance pays every month. The gateway marked it clean even though it failed SPF. It carried a zip, and inside was a shortcut. Windows hides the .lnk extension, so the file looked like a spreadsheet. The same email went to three other people in Finance and Procurement. If Noel had not opened it, would someone else have?&quot;</p>
+<p>&quot;Probably,&quot; said the Procurement officer quietly. &quot;I almost did. I was in a meeting.&quot;</p>
+<p>Dr. Aquino nodded. &quot;Then the lesson is not &#x27;Noel should be careful&#x27;. Everyone should be careful, and on a busy Friday some of us will not be. The lesson is what the college let a careful-looking email do.&quot;</p>
+<h2>2:35 PM</h2>
+<p>Five whys</p>
+<p>Mara wrote the impact on the whiteboard: Finance and Registrar files encrypted; 2.3 GiB of payroll and scholarship records copied out; 77 minutes lost deciding who could decide. Then she asked why, and kept asking.</p>
+<p>Answer</p>
+<p>Why were files encrypted and A loader ran on FIN-WS-07 and used the user&#x27;s mapped drives. copied?</p>
+<p>Why did a loader run? The user opened a shortcut disguised as a spreadsheet.</p>
+<p>Why did it look like a spreadsheet? Extensions are hidden by default, and shortcuts inside zips reached the inbox. Why did it reach the inbox? The gateway allowed archives containing .lnk files and did not act on the SPF failure.</p>
+<p>Answer</p>
+<p>Why did nobody see it sooner? PowerShell activity and large uploads raised no alert; the firewall allowed all outbound traffic.</p>
+<p>Arnel added one more. &quot;And why could a Finance PC write to the Registrar share at all?&quot; Nobody had an answer except that it had always been that way, which, Mara pointed out, was the same answer the access review had found in September.</p>
+<h2>3:20 PM</h2>
+<p>Luck is not a control</p>
+<p>They listed what went well. The immutable backup. The case opened in four minutes. The DPO filing on Sunday with measured numbers instead of the attacker&#x27;s. Then Atty. Sevilla asked the uncomfortable question: &quot;Which of those good things happened because of a rule, and which happened because someone hesitated?&quot;</p>
+<p>Noel&#x27;s computer had stayed on because he paused before pressing the button, not because anything told him to. The Finance VLAN was isolated because Arnel answered his phone at a wedding. Mara wrote a third column on the board: Worked by luck. Every item in it became an action with an owner and a date.</p>
+<h2>TUESDAY, 1 DECEMBER · 10:00 AM</h2>
+<h3>What we may share</h3>
+<p>The Bicol HEI Security Sharing Group, eleven colleges and universities with a shared MISP server, had asked if South Bridge would share what it found. Dr. Aquino wanted to. &quot;If the same people hit another school next week, our forty-one events could save them a Friday night.&quot;</p>
+<p>Atty. Sevilla agreed, with conditions. &quot;No names. No student or employee data. No internal addresses. Nothing that identifies which of our people clicked. And a label on everything that says who may see it.&quot; Mara went through thirty-one candidate values one by one. The attacker&#x27;s servers and domains: share, and let other schools alert on them. The hashes of the files from the disk: share. The hash she had dumped from memory: no, it would match nothing anywhere else. The renamed copy of a legitimate file-sync tool: share as context, but do not let anyone&#x27;s antivirus block the real tool because of it. The real supplier&#x27;s domain: never. It was a victim too.</p>
+<p>She published the event as TLP:AMBER at 4:40 PM. At 9:12 the next morning a sighting appeared beside the address 198.51.100.23. A university in Naga had seen it in its proxy logs the previous week and had not known what it was.</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>Mr. Balmores and Mara described the same root cause in two ways. What does each version lead the college to do next?</li><li>Pick one &quot;why&quot; from the table. What single control would have broken the chain there?</li><li>What is the difference between a lesson that &quot;went well&quot; and one that &quot;worked by luck&quot;? Give one example of each from the story.</li><li>Why should the memory-dump hash and the real supplier&#x27;s domain not be shared, even though both appear in the evidence?</li><li>The sighting from Naga arrived 17 hours after sharing. What does that tell you about the value of sharing, and about the risk of sharing too much?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Root cause: the underlying condition that, if changed, prevents the incident from recurring. Blameless review: a lessons-learned meeting that examines systems and decisions, not individual fault. Corrective action: a specific change with one owner, a due date and a measure of success. IOC: an observable that indicates malicious activity, such as an IP, domain, hash or file name. MISP: an open-source threat-intelligence platform for storing and sharing events, attributes and sightings. to_ids: a MISP flag meaning &quot;safe to use for automatic detection&quot;.</p>
+<p>Sighting: a report from another organization that it has seen the same indicator.</p>
+<p>All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Mr. Balmores said someone opened an attachment they should not have. Mara described the same root cause differently. Why does the difference matter?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Only the second version can be shared with other colleges</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>One version is shorter and fits the report better</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The first version is required by the NPC</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>One version leads to blaming a person, the other to fixing the conditions that let the email work</span></button></li></ul><p class="why"><b>Why:</b> The same email reached three other people, and the Procurement officer nearly opened it too. “The lesson is what the college let a careful-looking email do” — a gateway that passed an SPF failure, archives carrying shortcuts, hidden extensions.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Mara added a third column to the whiteboard: “Worked by luck.” What went in it?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The immutable backup and the case template</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The decision not to pay the ransom</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The DPO&#x27;s filing inside the 72 hours</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>Noel&#x27;s PC stayed on because he hesitated, and the VLAN was isolated because Arnel answered his phone</span></button></li></ul><p class="why"><b>Why:</b> Atty. Sevilla&#x27;s uncomfortable question was which good outcomes came from a rule and which from someone hesitating. Anything in the luck column became an action with an owner and a date — because luck does not repeat on request.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">Of the thirty-one candidate values, which two did Mara decide must not be shared?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>The memory-dump hash, which would match nothing elsewhere, and the real supplier&#x27;s domain, which was also a victim</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The timeline of forty-one events and the case number</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The attacker&#x27;s domains and the file hashes from the disk</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The renamed file-sync tool and the attacker&#x27;s IP address</span></button></li></ul><p class="why"><b>Why:</b> Two different reasons. The memory hash is useless to anyone else, so sharing it adds noise. The supplier&#x27;s domain is harmful: publishing it would punish another victim of the same attacker.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">The MISP event was published as TLP:AMBER. What does a TLP label do?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>It marks the indicator as safe for automatic blocking</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>It records how confident the analyst is in the finding</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>It states who may see the information and how far it may be passed on</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>It sets how long the information remains valid</span></button></li></ul><p class="why"><b>Why:</b> Traffic Light Protocol answers the sharing question, not the confidence question. Whether an indicator is safe to feed to detection is a separate flag — to_ids.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">Seventeen hours after publication, a university in Naga reported it had seen address 198.51.100.23 in its proxy logs the previous week. What does that show?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The attacker was still active inside South Bridge College</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Naga had been attacked before South Bridge and should have warned them</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>Sharing turns one college&#x27;s evidence into another&#x27;s early warning, in both directions</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The address should be removed from the MISP event</span></button></li></ul><p class="why"><b>Why:</b> Naga had seen the address and had not known what it was; South Bridge knew what it was. Neither had the whole picture alone. In Week 18 that relationship pays out again, in the opposite direction.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-14.html"><span class="lbl">Previous</span>Mara and the Shortcut That Was Not a Spreadsheet</a><a class="next" href="week-16.html"><span class="lbl">Next</span>Mara and the Seventy-Two Hours</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

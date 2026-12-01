@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 12 · Mara and the Friday Night Lock</title>
+<meta name="description" content="Incident Response Playbook Design">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 12</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 12</p><h1>Mara and the Friday Night Lock</h1><p class="sub">Incident Response Playbook Design</p><p class="meta">927 words &middot; about 5 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>Four weeks after the LMS case, South Bridge College has a case template, and people know whom to call. What it still does not have is a written plan for the first hour of a serious incident. As you read, mark every decision that is made, who makes it, and how long it takes.</p>
+<h2>FRIDAY, 13 NOVEMBER · 3:47 PM</h2>
+<h3>An attachment from a supplier</h3>
+<p>Noel Ramirez, a clerk in the Finance Office, had seventeen statements of account to reconcile before the weekend. The email from a supplier looked routine, and so did the attachment,</p>
+<p>SOA_November_2026.zip. He opened it, saw a blank spreadsheet, frowned, and went back to work. His computer&#x27;s fan grew a little louder. Nobody noticed.</p>
+<h2>FRIDAY, 13 NOVEMBER · 6:12 PM</h2>
+<h3>Files that changed their names</h3>
+<p>At 6:12 PM the files on the Finance shared drive began to change. payroll_nov15.xlsx became payroll_nov15.xlsx.sbclock. Folder after folder, the same thing happened, and in each one a new text file appeared: !!_HOW_TO_RESTORE_!!.txt.</p>
+<p>&quot;Your files are encrypted. We have also copied 40 GB of your data. Pay within 72 hours or we publish everything.&quot;</p>
+<p>Payroll for 212 employees was due on Monday.</p>
+<h2>FRIDAY, 13 NOVEMBER · 6:31 PM</h2>
+<h3>The first hour</h3>
+<p>What followed was not a lack of effort. Everyone worked hard. The problem was that every decision had to be argued from scratch, by phone, in the dark.</p>
+<p>Time What happened</p>
+<p>6:31 PM Noel calls the help desk. Jomar sees the Finance file server, FS-FIN-01, running at full load. 6:38 PM Jomar: &quot;Shut everything down!&quot; He starts powering off servers. Mara, on the phone: &quot;Don&#x27;t! Isolate first. If you power off, we lose what is in memory.&quot; They argue.</p>
+<p>6:45 PM Mr. Ernesto Balmores, Head of Finance: &quot;If paying gets payroll out on Monday, we pay. I&#x27;m calling the bank.&quot;</p>
+<p>Time What happened</p>
+<p>6:52 PM Paolo Lim, Public Information Office: &quot;People are asking on Facebook why the Finance lights are still on. Should I post something?&quot;</p>
+<p>7:05 PM Atty. Lorna Sevilla, DPO: &quot;Did they really take data? If personal data left the college, the 72-hour clock matters again.&quot;</p>
+<p>7:10 PM Dr. Ramon Aquino, ICT Director, stuck in traffic: &quot;Who authorized a shutdown? And nobody talks to the attackers.&quot;</p>
+<p>7:20 PM Mara opens case SBC-IR-2026-014 in four minutes, thanks to last month&#x27;s template. But isolating the Finance network needs the network administrator, Arnel, who is at a wedding in Iriga. 7:55 PM Dr. Aquino authorizes isolation by phone. Arnel talks a technician through it. The Finance VLAN is cut off.</p>
+<p>In those seventy-seven minutes of debate, the encryption crawled through a mapped drive and reached the Registrar&#x27;s shared folder.</p>
+<h2>SATURDAY–SUNDAY, 14–15 NOVEMBER</h2>
+<p>The part that worked</p>
+<p>Then something went right, because of work done weeks earlier. The on-site NAS backup had been encrypted along with everything else. But the immutable copy, the Object Lock repository the class had studied in the backup modules, could not be altered or deleted. Its last snapshot was from Friday, 2:00 AM.</p>
+<p>Mara and the systems team restored in the order the business impact analysis said they should: payroll first, then the Registrar files. On Sunday at 9:00 PM, payroll was validated against its hashes. Logs showed that 2.3 GB, not 40 GB, had been uploaded to an outside server at 5:58 PM on Friday, so some personal data had left the college after all. Atty. Sevilla filed the notification with the National Privacy Commission on Sunday, inside the 72 hours.</p>
+<p>On Monday, 16 November, 212 employees were paid on time. The college did not pay the attackers.</p>
+<h2>MONDAY, 16 NOVEMBER · 2:00 PM</h2>
+<h3>The debrief</h3>
+<p>Dr. Aquino wrote three numbers on the whiteboard.</p>
+<p>Measure Friday night</p>
+<p>Time from first encrypted file to isolation 1 hour 43 minutes</p>
+<p>Time spent deciding who could decide 77 minutes</p>
+<p>Time spent actually isolating 8 minutes</p>
+<p>&quot;We handled the LMS case by luck and this one by argument,&quot; he said. &quot;Every argument we had on Friday night should have been settled on a quiet Tuesday afternoon, in writing: who isolates, who may power off, who decides about ransom, who speaks to the public, and when we call the NPC.&quot; He handed Mara a marker. &quot;Write the playbook. Then we break it on purpose, before an attacker does.&quot;</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>List every decision made between 6:31 PM and 7:55 PM. For each, who made it, and on what basis?</li><li>Which of those decisions could have been settled in advance in a playbook? Which still need a human to judge at the time?</li><li>Shut down or isolate? What is lost with each choice, and who should be allowed to make it?</li><li>Should a college ever pay a ransom? Who should have the authority to decide, and what criteria should a written policy use?</li><li>Staff, students, parents, the public, the NPC: who should hear what, from whom, and in what order?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Playbook: a step-by-step, role-based procedure for one type of incident (for example, ransomware), including who decides what and when.</p>
+<p>Decision point: a moment in the playbook where a named role must choose between options using written criteria.</p>
+<p>Escalation: passing a decision or an update to a higher authority or another team, triggered by a defined condition.</p>
+<p>Tabletop exercise: a discussion-based drill where a team talks through a scenario, one inject at a time, to test a plan.</p>
+<p>Inject: a new piece of information released during a tabletop to force a decision.</p>
+<p>All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Dr. Aquino&#x27;s three numbers were 1 hour 43 minutes to isolation, 77 minutes deciding who could decide, and 8 minutes actually isolating. What do they prove?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The network administrator should never take leave</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Almost all the delay was governance, not technical difficulty</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>Isolation should always be attempted before diagnosis</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The team needed faster isolation tooling</span></button></li></ul><p class="why"><b>Why:</b> The work took eight minutes. The argument took seventy-seven. Every one of those arguments — who isolates, who may power off, who decides on ransom — could have been settled in writing on a quiet afternoon.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Jomar wanted to power off the servers; Mara said isolate first. What is lost by powering off?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The firewall logs for that session</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The ability to reconnect the machine to the network later</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>Everything held in memory: the running program, the account it used and its connections</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The encrypted files, which can no longer be restored</span></button></li></ul><p class="why"><b>Why:</b> Isolation stops the spread while keeping the evidence alive. Powering off stops the spread and destroys it. Week 13 shows exactly what that cost on FS-FIN-01.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">The on-site NAS backup was encrypted along with everything else. What made recovery possible?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>A spare NAS kept in a different building</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>The immutable Object Lock copy, which could not be altered or deleted</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The attacker&#x27;s decryption key, supplied after negotiation</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Payroll files that had been emailed to staff as attachments</span></button></li></ul><p class="why"><b>Why:</b> A backup reachable by the same credentials as production is reachable by ransomware too. The Object Lock repository held a Friday 2:00 AM snapshot that nothing could change — which is why 212 employees were paid on Monday.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">The ransom note claimed 40 GB had been copied. The logs showed 2.3 GB uploaded at 5:58 PM. How did that change what the college did?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The college concluded no personal data had left and filed nothing</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The notification was delayed until the exact figure was confirmed</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>The DPO filed a notification based on measured evidence rather than the attacker&#x27;s claim</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The college negotiated on the basis of the smaller figure</span></button></li></ul><p class="why"><b>Why:</b> Attackers inflate their claims. Some data really had left, so the obligation was real — but the report carried the number the college could evidence, filed on Sunday, inside the 72 hours.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">In a tabletop exercise, what is an “inject” for?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>A new piece of information released mid-exercise to force a decision</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>A written summary circulated before the exercise begins</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>A pause that lets the team consult the playbook</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>A script that simulates malware on a test network</span></button></li></ul><p class="why"><b>Why:</b> Injects are how a drill finds the gaps: each one lands a fresh fact on the table and makes a named role choose. In Week 16 the injects arrive for real — a leak site, a reporter, a threat to contact families.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-11.html"><span class="lbl">Previous</span>Mara and the Case With No Owner</a><a class="next" href="week-13.html"><span class="lbl">Next</span>Mara and What the Memory Remembered</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

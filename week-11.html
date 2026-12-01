@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 11 · Mara and the Case With No Owner</title>
+<meta name="description" content="Incident Response Governance and Case Management">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 11</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 11</p><h1>Mara and the Case With No Owner</h1><p class="sub">Incident Response Governance and Case Management</p><p class="meta">1,266 words &middot; about 7 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>In Week 4, Mara found that too many people at South Bridge College could open too many doors. Midterms are over now. This story begins on a Thursday afternoon when grades are due and everyone is tired. As you read, keep a list of every moment someone could have acted and who, if anyone, was in charge at that moment.</p>
+<h2>THURSDAY, 15 OCTOBER · 4:52 PM</h2>
+<h3>An email that looked like every other email</h3>
+<p>The faculty room smelled of instant coffee and printer toner. Final grades for the midterm period were due on Friday, and the encoding queue in SBC Learn, the college&#x27;s learning management system, was long.</p>
+<p>The email looked like every other notice from the ICT Office: the blue banner, the college seal, a polite paragraph and a deadline in bold. &quot;[SBC Learn] Action required: verify your account before grade submission.&quot; Accounts not verified by Friday noon would be locked.</p>
+<p>Prof. Dante Villareal still had forty-one final grades to encode for IT 214. He clicked the link, saw a login page that looked exactly like SBC Learn, typed his username and password, and landed on his dashboard as if nothing had happened. That was the point. Nothing seemed to happen.</p>
+<p>Across the room, Prof. Carmela Ong read the same email twice. The sender&#x27;s address bothered her. It was a little too long, and something about the spelling felt off. She asked the staff group chat whether it was legitimate. Prof. Rhea Mendoza replied with a smiley face: she had already verified hers. Prof. Leo Jimenez said the link looked weird and that he had stopped halfway.</p>
+<p>Carmela forwarded the email to the help desk. At 6:10 PM the reply came back: &quot;Looks like spam, please delete.&quot; The ticket was closed. Nobody asked who else had received the email, and nobody asked who had clicked.</p>
+<h2>FRIDAY, 16 OCTOBER · 8:03 AM</h2>
+<h3>A request from a trusted address</h3>
+<p>Kristine Abella had worked in the Registrar&#x27;s Office for six years, and she had worked with Sir Dante for most of them. So when an email arrived from his real college address asking for an updated class list for IT 214 and IT 216, with student numbers, birthdates and contact numbers, &quot;urgent before 10 AM for the scholarship endorsement&quot;, she did not hesitate.</p>
+<p>She attached the list, eighty-three students in all, and pressed send at 9:12. She felt good about being fast.</p>
+<p>Prof. Villareal never saw her reply. He never saw the request either. Somewhere inside his mailbox, something was quietly deciding which emails he would see.</p>
+<h2>MONDAY, 19 OCTOBER · 7:48 AM</h2>
+<h3>A grade that made no sense</h3>
+<p>Bea Manalo, a second-year BSIT student, opened SBC Learn and stared at a 5.00 in IT 214. She had computed her grade the night before, carefully, twice: 2.00. She wrote a polite message to her professor through the LMS. No reply came.</p>
+<p>By 8:15 she had asked her block&#x27;s group chat. Two other classmates had grades that made no sense, and one of them was suspiciously good.</p>
+<p>At 8:20 Prof. Villareal called the help desk. Jomar Castillo reset his password at 8:26 and advised him to check the gradebook history. Then Prof. Villareal posted in the staff group chat, and within ten minutes the group chat had become South Bridge College&#x27;s incident response system.</p>
+<p>Time Who Message in the staff group chat</p>
+<p>8:38 Prof. Villareal Someone changed final grades in my IT214-B. I did NOT do this. Helpdesk already reset my password.</p>
+<p>8:40 Kristine (Registrar) Sir, related po ba ito sa class list na hiningi niyo last Friday? 8:41 Prof. Villareal I never asked for a class list!</p>
+<p>8:47 Dean Marquez Please don&#x27;t discuss student details here. Who is handling this?</p>
+<p>8:49 Jomar (Help Desk) Password is reset na po, so okay na siguro.</p>
+<p>8:52 Prof. Mendoza Wait, I also clicked that verify link last Thursday. Should I worry? 9:30 Dean Marquez Still need a name. Who owns this?</p>
+<p>Nobody answered Prof. Mendoza.</p>
+<h2>MONDAY, 19 OCTOBER · 10:15 AM</h2>
+<h3>Mara gets the case</h3>
+<p>Dr. Ramon Aquino, the ICT Director, walked into the small ICT office holding a printout of the group chat. &quot;I count four people investigating, two people fixing, and nobody in charge,&quot; he said. &quot;As of now this is a security incident, and you are coordinating it. Everything goes into one case. Not the chat.&quot; Mara thought back to her access review in Week 4, a spreadsheet of doors and keys. This time she needed a different kind of record: one place where every fact had a source, every task had an owner, and every decision had a time. She opened a blank case and typed four questions at the top:</p>
+<ol start="1"><li>What happened, in what order, and how do we know?</li><li>Who is doing what, and who decides?</li><li>Which accounts, which data and which people are affected?</li><li>Who must be told, and by when?</li></ol>
+<p>At 10:40, Atty. Lorna Sevilla, the college&#x27;s Data Protection Officer, joined the huddle. She read Kristine&#x27;s message twice. &quot;A class list with birthdates went to an account we do not control. That is personal data. When did we first know?&quot; She looked at the wall clock. &quot;Because the seventy-two hours may already be running.&quot;</p>
+<p>At 11:02 Mara found it: a mailbox rule with a one-character name that forwarded certain emails outside the college and hid them where Prof. Villareal would never look. She exported it into the case before anyone deleted it. By 11:40 every session was revoked, the grades were frozen, and the email gateway was blocking the lookalike domain. Containment took thirty-eight minutes once someone owned it. The hard part was everything before that: three days of evidence scattered across the mail server, the LMS, the web proxy, two help-desk tickets and a group chat.</p>
+<p>That afternoon, Dr. Aquino stood at the whiteboard. &quot;We did not lack tools. We lacked a case: one owner, one record, one clock. Build it properly. Then we will talk about a playbook, so the next one does not depend on luck.&quot;</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>Where was the first chance to detect this incident? Why was it missed, and what single question would have changed the outcome?</li><li>The password was reset at 8:26 AM. Why might that not have been enough to stop the attacker? (You will test your answer in the lab.)</li><li>Who should have the authority to declare that something is a security incident, and why should it not be whoever happens to notice first?</li><li>When did South Bridge College become aware of a personal data breach: Thursday, Friday or Monday? Defend your answer with a time.</li><li>Prof. Mendoza&#x27;s question was never answered. What should have happened next, and who should have done it?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Incident: an occurrence that actually or imminently jeopardizes the confidentiality, integrity or availability of information or systems, or violates security policy (NIST SP 800-61 Rev. 3). Case: the single record of an incident: its owner, severity, tasks, evidence, timeline and decisions. Observable / IOC: something you can search for or block (an IP, a domain, an email address). An indicator of compromise (IOC) is an observable that points to the attacker.</p>
+<p>TLP: Traffic Light Protocol, a label that says who may see a piece of information (CLEAR, GREEN,</p>
+<h2>AMBER, AMBER+STRICT, RED).</h2>
+<p>72 hours: under NPC Circular 16-03, the period within which the National Privacy Commission must be notified of a qualifying personal data breach, counted from knowledge or reasonable belief that it happened.</p>
+<p>All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Prof. Ong forwarded the suspicious email to the help desk on Thursday evening. The reply was “Looks like spam, please delete,” and the ticket was closed. What was the real cost of closing it that way?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The ticket queue grew too long to manage</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The email was deleted before it could be used as evidence</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>Nobody asked who else had received the email or who had clicked it</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Prof. Ong lost confidence in the help desk</span></button></li></ul><p class="why"><b>Why:</b> Deleting one copy was reasonable advice. Treating one report as one user&#x27;s problem was not: the same email had gone to several staff, and one question — who else got this, and did anyone click? — would have found Prof. Villareal on Thursday instead of Monday.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Jomar reset Prof. Villareal&#x27;s password at 8:26 AM. Why was that not enough to push the attacker out?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The new password was too weak to resist a second attempt</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The reset was applied to the wrong account</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>A reset does not end sessions already signed in, and it does not remove a mailbox rule the attacker created</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Password resets take effect only at the next login</span></button></li></ul><p class="why"><b>Why:</b> The attacker already held a live session and had planted a forwarding rule inside the mailbox. Containment needed session revocation and removal of the rule — which is why every session was revoked at 11:40, not at 8:26.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">At 11:02 Mara found a mailbox rule with a one-character name and exported it into the case before anything else. Why export it first?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The Data Protection Officer requires a copy of every mailbox rule</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Exporting a rule is the only way to stop it from running</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The rule had to be copied before it could be disabled</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>Deleting it would have destroyed the record of how the attacker stayed hidden</span></button></li></ul><p class="why"><b>Why:</b> The rule explained why Prof. Villareal never saw the Registrar&#x27;s reply. Once deleted, that explanation is gone. Preserve evidence, then remove the threat — in that order.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">Dr. Aquino said the college “did not lack tools, we lacked a case.” What three things does a case give an incident that a group chat cannot?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>One firewall, one backup, one password policy</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>One owner, one record, one clock</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>One analyst, one tool, one report</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>One meeting, one decision, one email</span></button></li></ul><p class="why"><b>Why:</b> Four people were investigating and two were fixing, with nobody in charge. A case names who owns it, holds every fact in one place with its source, and puts a time on every event — which is what the 72-hour clock later depended on.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">Atty. Sevilla said “the seventy-two hours may already be running.” Under NPC Circular 16-03, from when is that period counted?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>From the moment the attacker first gained access</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>From the day the incident is reported to management</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>From the completion of the technical investigation</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>From knowledge, or reasonable belief, that a qualifying breach occurred</span></button></li></ul><p class="why"><b>Why:</b> The clock starts at knowledge or reasonable belief, not at the end of the investigation. That is why the question “when did we first know?” mattered more than any technical finding that morning.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><span class="sp"></span><a class="next" href="week-12.html"><span class="lbl">Next</span>Mara and the Friday Night Lock</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

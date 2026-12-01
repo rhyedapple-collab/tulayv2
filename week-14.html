@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 14 · Mara and the Shortcut That Was Not a Spreadsheet</title>
+<meta name="description" content="Disk Forensics and Evidence Handling">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 14</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 14</p><h1>Mara and the Shortcut That Was Not a Spreadsheet</h1><p class="sub">Disk Forensics and Evidence Handling</p><p class="meta">1,008 words &middot; about 6 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>Memory told Mara what ran and where it talked. It could not tell her how the attacker got in, or prove how much was taken. This story follows the disk of FIN-WS-07 from the Finance Office to the evidence locker and back. As you read, track every person who touches the evidence and whether anyone could later prove it was not changed.</p>
+<h2>SATURDAY, 14 NOVEMBER · 9:05 AM</h2>
+<h3>A small orange box</h3>
+<p>The SSD came out of Noel&#x27;s computer in four screws. Mara photographed it, read the serial number aloud for Arnel to write down, and placed it in an anti-static bag with an evidence label: EV-014-02. Then she connected it to a small orange box with two cables. &quot;Write blocker,&quot; she told Arnel. &quot;The computer can read the drive, but nothing can write to it. Not Windows, not an antivirus, not me by accident.&quot; The WRITE BLOCKED light came on before she plugged in the second cable. Arnel wrote down the time.</p>
+<p>Imaging all 512 gigabytes took two hours and nineteen minutes. When it finished, the imaging tool read the copy back and computed its hash again. The two values matched. Mara sealed the SSD in a new bag, signed across the seal, and walked it to the evidence locker.</p>
+<h2>SATURDAY, 14 NOVEMBER · 3:20 PM</h2>
+<h3>A gap in the chain</h3>
+<p>At 3:20 PM Jomar wanted to know whether his own Finance reports had been encrypted. The working copy was on a USB drive on Mara&#x27;s desk. He plugged it into the help-desk PC, browsed a few folders, and unplugged it. He meant no harm, and he told Mara as soon as she came back.</p>
+<p>Mara did not shout. She opened the chain-of-custody form and wrote down exactly what had happened: who, when, which PC, why, and that no write blocker had been used. Then she hashed the working copy again. It still matched the original.</p>
+<p>&quot;So nothing happened?&quot; Jomar asked.</p>
+<p>&quot;The hash says the copy did not change,&quot; Mara said. &quot;That is why we hash. But if this ever goes to a hearing, a lawyer will ask about this line, and the honest answer has to be on the form, in your words, signed. A gap you write down is a weakness. A gap you hide is a lie.&quot;</p>
+<h2>SUNDAY, 15 NOVEMBER · 8:00 AM</h2>
+<h3>The timeline that told the story</h3>
+<p>Mara loaded the image into Autopsy and set the time zone to Asia/Manila. The program worked through the drive: file types, hashes, web history, deleted files. She opened the timeline view and filtered to Friday afternoon.</p>
+<p>Time What the disk showed</p>
+<p>3:45 PM The browser opened an email in webmail: &quot;Statement of Account - November 2026&quot; 3:46 PM SOANovember2026.zip downloaded to Downloads</p>
+<p>3:47 PM The zip was extracted; a file called SOANovember2026.xlsx.lnk was opened</p>
+<p>3:47 PM A file appeared in Temp, then svchost.exe appeared in AppData\Roaming</p>
+<p>5:20 PM msupdate.exe and a small rc.conf appeared in Users\Public\Libraries</p>
+<p>6:11 PM winupd.exe appeared in Temp</p>
+<p>6:12 PM Finance files changed their names; ransom notes appeared</p>
+<p>6:24 PM The user searched the web for &quot;sbclock ransomware&quot;</p>
+<p>Noel had seen a spreadsheet icon named SOANovember2026.xlsx. Windows hides the .lnk extension of shortcuts, so he never saw the real one. The shortcut did not open a spreadsheet. It started PowerShell. Two files were missing from the listing but not from the disk. Autopsy showed them under Deleted Files: a.ps1 and winupd.exe, both in Temp. Their contents were still there, waiting to be overwritten. One described each step of the loader. The other was the encryptor itself, deleted after it stopped.</p>
+<h2>SUNDAY, 15 NOVEMBER · 11:40 AM</h2>
+<h3>Two hashes that disagreed</h3>
+<p>Jomar compared the hash of svchost.exe from the disk with the hash Mara had dumped from memory on Saturday. &quot;They don&#x27;t match. Is the evidence corrupt?&quot;</p>
+<p>&quot;No. A program in memory is not the same bytes as the file on disk. Windows rearranges it when it loads it,&quot; Mara said. &quot;For sharing with other schools, we use the disk hash. That is what their antivirus will see.&quot;</p>
+<h2>SUNDAY, 15 NOVEMBER · 1:15 PM</h2>
+<h3>The number the DPO needed</h3>
+<p>The campus firewall kept a record of every connection leaving the college. Two rows stood out: uploads from FIN-WS-07 to an outside address, 5:24 to 5:58 PM. Mara added the bytes: 2,469,606,195. About 2.3 gibibytes. Not 40 gigabytes, as the ransom note claimed. But not zero.</p>
+<p>Atty. Sevilla read the number and the folder names, Payroll and Scholarships, and opened the National Privacy Commission&#x27;s notification system. &quot;Now I can write what we know, not what they want us to believe,&quot; she said. She filed before dinner, well inside the 72 hours.</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>Why did Mara confirm the write blocker&#x27;s light before connecting the drive, and why did Arnel write down the time?</li><li>Jomar&#x27;s 3:20 PM mistake did not change the hash. Should it still be written on the custody form? Defend your answer.</li><li>What exactly did Windows hide from Noel, and what one setting or rule would have shown it to him?</li><li>Why might an attacker delete a.ps1 and winupd.exe but leave svchost.exe on the disk?</li><li>The ransom note said 40 GB. The firewall said about 2.3 GiB. Which number belongs in the NPC report, and what should the report say about the other?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Forensic image: a bit-for-bit copy of a storage device, verified by hash.</p>
+<p>Write blocker: hardware or software that lets a computer read a drive but never write to it. Chain of custody: the signed record of everyone who handled evidence, when and why, from collection to court.</p>
+<p>File-system artifacts: traces the file system keeps about files, such as created, modified and accessed times, and entries for deleted files.</p>
+<p>Unallocated space: disk space the file system considers free. Deleted files often survive there until overwritten. Extension mismatch: a file whose name says one type (.exe, .xlsx) but whose content is another. All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Mara confirmed the WRITE BLOCKED light before connecting the second cable. What does a write blocker guarantee?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The copy will be made faster than a normal transfer</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The drive&#x27;s contents are encrypted while being copied</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>The computer can read the drive but nothing can write to it, by accident or otherwise</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Deleted files will be recovered automatically</span></button></li></ul><p class="why"><b>Why:</b> Not Windows, not an antivirus, not the examiner. Checking the light before the data cable — and having Arnel write down the time — is what makes the image defensible later.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Noel saw a spreadsheet icon named SOA_November_2026.xlsx. What was the file actually?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>A shortcut whose .lnk extension Windows hides, which started PowerShell</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>A zip archive that extracted itself when clicked</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>An executable renamed with a spreadsheet extension</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>A spreadsheet containing a hidden macro</span></button></li></ul><p class="why"><b>Why:</b> Windows hides the extension of known file types, so the real name was never shown. He did not ignore a warning; he was never given one. That distinction is the whole of the Week 15 argument.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">Jomar plugged the working copy into the help-desk PC without a write blocker. The hash still matched. Why did Mara record it on the custody form anyway?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The working copy had to be destroyed and remade</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>A gap written down is a weakness, while a gap hidden is a lie</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The hash would eventually change if it were not recorded</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Help-desk PCs must be logged whenever they are used</span></button></li></ul><p class="why"><b>Why:</b> The hash answered the technical question: nothing changed. The form answers a different one, asked by a lawyer at a hearing. Honesty about a gap costs far less than its discovery.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">The hash of svchost.exe from the disk did not match the one dumped from memory. What does that mean?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Two different pieces of malware were present</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The evidence has been corrupted and must be re-imaged</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>Nothing is wrong: Windows rearranges a program when it loads it, so share the disk hash</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The memory capture was taken from the wrong machine</span></button></li></ul><p class="why"><b>Why:</b> A program in memory is not the same bytes as the file on disk. For sharing with other schools the disk hash is the useful one, because that is what their antivirus will see — a point that returns in Week 15.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">The ransom note said 40 GB. The firewall totalled 2,469,606,195 bytes, about 2.3 GiB. What belongs in the NPC report?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>An average of the two figures</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>The measured figure, with the attacker&#x27;s claim identified as an unverified claim</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>No figure, until the attacker confirms the amount</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The attacker&#x27;s figure, because it is the worst case</span></button></li></ul><p class="why"><b>Why:</b> “Now I can write what we know, not what they want us to believe.” Report the evidenced number, and say plainly what was claimed and what remains unknown.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-13.html"><span class="lbl">Previous</span>Mara and What the Memory Remembered</a><a class="next" href="week-15.html"><span class="lbl">Next</span>Mara and the Lessons Nobody Wanted to Hear</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

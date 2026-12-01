@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 16 · Mara and the Seventy-Two Hours</title>
+<meta name="description" content="Privacy Compliance and Cyber-Crisis Management">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 16</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 16</p><h1>Mara and the Seventy-Two Hours</h1><p class="sub">Privacy Compliance and Cyber-Crisis Management</p><p class="meta">903 words &middot; about 5 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>This is the same weekend you have followed for four weeks, seen from the Data Protection Officer&#x27;s desk. The technical work is almost done. The human work is just starting. As you read, list every group of people affected and ask whether one message would reach, and be fair to, all of them.</p>
+<h2>SATURDAY, 14 NOVEMBER · 10:02 AM</h2>
+<h3>Six unread alerts</h3>
+<p>While Mara was reading Volatility output, she opened the mailbox of the college&#x27;s new AI network- monitoring pilot for the first time that weekend. Six alerts. The first had arrived at 3:58 on Friday afternoon: a new outside address, never seen before. The most serious arrived at 5:31: FIN-WS-07 sending thirty-eight times its normal volume to an address in another country. Score 0.94. Nobody had read any of them. The mailbox was a pilot. Nobody had been assigned to watch it on weekends.</p>
+<p>&quot;The machine knew at 5:31,&quot; Mara told Atty. Sevilla. &quot;We knew at 6:31, and only that the files were locked.&quot;</p>
+<p>&quot;Write both times down,&quot; the DPO said. &quot;The law counts from when we knew or reasonably believed. A regulator may also ask why nobody was reading the machine.&quot;</p>
+<h2>SATURDAY, 14 NOVEMBER · 4:30 PM</h2>
+<h3>Counting people, not files</h3>
+<p>Atty. Sevilla did not want file names. She wanted people. By late afternoon the inventory was on one page: 212 employees in the payroll folder, with their government ID numbers, bank accounts and home addresses. 318 scholarship grantees in the Registrar&#x27;s folder, with birthdates, family income brackets, and for some of them, an Indigenous Peoples affiliation, a PWD ID number, or a note that they came from a solo-parent household.</p>
+<p>Ms. Joy Tolentino, the Scholarship Coordinator, read the list twice. &quot;These are the students who already have the least room for things to go wrong,&quot; she said. &quot;Twenty-three are under eighteen. Thirty-seven live where there is barely a signal. Some of the PWD scholars use screen readers. If we send one email in English and call it notification, we will have notified the students who needed it least.&quot; HR added one more line, without names: four employees had asked, in writing, that their home addresses never be shared, for their own safety.</p>
+<h2>SUNDAY, 15 NOVEMBER · 6:40 PM</h2>
+<h3>The filing</h3>
+<p>With the firewall numbers from Mara, the notification almost wrote itself: what happened and when, how many people, which kinds of data, what the college had done, what it would do for the people affected, and who to contact. What the college did not yet know went in too, with a date for the full report. Atty. Sevilla submitted it through the NPC&#x27;s online system and wrote the reference number on the whiteboard.</p>
+<h2>MONDAY, 16 NOVEMBER · 8:00 AM</h2>
+<h3>The crisis room</h3>
+<p>Monday was the first day the whole crisis team sat together: the President, the Vice President for Administration, the ICT Director, the DPO, Paolo Lim from the Public Information Office, the Registrar, the Finance and HR heads, and Ms. Tolentino. The playbook from Week 12 was on the table, and for the first time, people used it instead of arguing.</p>
+<p>Then the injects started arriving in real life. A screenshot on a leak site claimed forty gigabytes. A reporter called. The employees&#x27; association asked whether they should close their bank accounts. And on Tuesday, an email to the President offered a &quot;discount&quot; and threatened to contact the scholars&#x27; families directly.</p>
+<p>&quot;We do not reply. We do not pay. We report it,&quot; the President said, reading decision D3 aloud from the playbook. &quot;And we warn the families before the attackers reach them, in words they understand, through channels that actually reach them.&quot;</p>
+<p>Paolo looked up from his draft. &quot;Then I need to rewrite this. It says &#x27;the incident was caused by an employee&#x27;s error.&#x27;&quot;</p>
+<p>&quot;Take that out,&quot; Atty. Sevilla said. &quot;It is not true, it is not useful, and it is not fair. Say what happened, what we did, what they should watch for, and who will help them.&quot;</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>The AI alert arrived at 5:31 PM and nobody read it until Saturday. When did South Bridge become &quot;aware&quot;? Defend one time, and say what the unread alert means for the college.</li><li>Which data in the stolen folders is sensitive personal information under RA 10173? Which other data could still enable identity fraud?</li><li>Ms. Tolentino said one English email would &quot;notify the students who needed it least&quot;. What would an inclusive notification plan include?</li><li>Why did the DPO refuse the sentence &quot;caused by an employee&#x27;s error&quot;? Rewrite it.</li><li>The attackers threatened to contact families directly. What should the college tell data subjects about that, and before or after the attackers act?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Personal information controller (PIC): the organization that decides how personal data is processed (here, South Bridge College).</p>
+<p>Sensitive personal information (SPI): RA 10173 Sec. 3(l): e.g., ethnic origin, age, marital status, health, education, government-issued identifiers.</p>
+<p>Data subject: the person the data is about.</p>
+<p>Data Breach Notification Management System (DBNMS): the NPC&#x27;s online system for breach notifications. Holding statement: a short, pre-approved public message that states facts and the next update time. After-action review: a structured debrief: what was planned, what happened, what to sustain and improve. Differential impact: the same breach harming some groups more, or differently, than others. All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">The AI monitoring pilot raised an alert at 5:31 PM on Friday, scored 0.94. Nobody read it until Saturday morning. Why did Atty. Sevilla want both times written down?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>The law counts from when the college knew or reasonably believed, and a regulator may ask why nobody was reading the machine</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The earlier time shortens the deadline for filing</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The pilot system&#x27;s records are not admissible without a second source</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The alert replaces the need for a technical timeline</span></button></li></ul><p class="why"><b>Why:</b> “The machine knew at 5:31. We knew at 6:31.” Both facts belong in the record: one sets the clock, the other is a finding about the college — an alerting pilot with nobody assigned to watch it on weekends.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Which of the stolen scholarship data is sensitive personal information under RA 10173?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Student numbers and college email addresses</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Home addresses and contact numbers</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>Indigenous Peoples affiliation, PWD ID numbers and government-issued identifiers</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Bank account numbers and payroll amounts</span></button></li></ul><p class="why"><b>Why:</b> Ethnic origin, health and government identifiers are sensitive under Sec. 3(l). The rest is still personal data that can enable identity fraud — as the Week 18 scam SMS proves — but the sensitive categories raise both the risk and the obligation.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">Ms. Tolentino warned that one email in English would “notify the students who needed it least.” What is she describing?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>A limitation of the NPC&#x27;s online filing system</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Differential impact: the same breach harms some groups more, or differently, than others</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>A translation requirement in the Data Privacy Act</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The risk of notifying data subjects before the regulator</span></button></li></ul><p class="why"><b>Why:</b> Twenty-three scholars were under eighteen, thirty-seven lived where there was barely a signal, and some used screen readers. A notification that cannot reach or be understood by the people most exposed has not notified them.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">Paolo&#x27;s draft said the incident was “caused by an employee&#x27;s error.” Atty. Sevilla told him to take it out. On what three grounds?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>It names an individual without consent</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>It is not true, it is not useful, and it is not fair</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>It would weaken the college&#x27;s position with its insurer</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>It contradicts the notification already filed</span></button></li></ul><p class="why"><b>Why:</b> Untrue, because the gateway, the hidden extension and a stale antivirus all had to fail first. Unhelpful, because it tells readers nothing they can act on. Unfair, because it hands one tired clerk the whole weight of a system failure.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">The attackers emailed the President offering a “discount” and threatening to contact the scholars&#x27; families. What did the playbook direct?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Refer all contact to the National Privacy Commission</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Wait for the attackers to act before alerting families</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>Open a negotiation to buy time for the restore</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>Do not reply, do not pay, report it — and warn the families first, in words and channels that reach them</span></button></li></ul><p class="why"><b>Why:</b> This was decision D3, read aloud from the Week 12 playbook. The second half matters as much: reaching the families before the attackers do turns a threat into a warning the college controls.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-15.html"><span class="lbl">Previous</span>Mara and the Lessons Nobody Wanted to Hear</a><a class="next" href="week-17.html"><span class="lbl">Next</span>Mara&#x27;s Casebook: Final Exam Study Guide</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

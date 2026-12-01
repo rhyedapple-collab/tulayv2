@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 13 · Mara and What the Memory Remembered</title>
+<meta name="description" content="Volatile Memory Forensics">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 13</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 13</p><h1>Mara and What the Memory Remembered</h1><p class="sub">Volatile Memory Forensics</p><p class="meta">1,287 words &middot; about 7 minutes to read</p><h2>BEFORE YOU READ</h2>
+<p>Last week ended with a debrief and three numbers on a whiteboard. This story goes back to Friday night, 13 November, to the minutes right after the Finance network was isolated. As you read, list everything that existed only while a computer was switched on, and who decided whether to keep it.</p>
+<h2>FRIDAY, 13 NOVEMBER · 6:38 PM</h2>
+<h3>Two buttons</h3>
+<p>The first thing Jomar Castillo did, when he saw the Finance file server running at full load, was what most people would do. He walked to the server cabinet and held down the power button of FS-FIN-01 until the fans went quiet.</p>
+<p>&quot;Don&#x27;t!&quot; Mara was still on the phone, in a tricycle on Magsaysay Avenue. &quot;Isolate first. If you power off, we lose what is in memory.&quot;</p>
+<p>&quot;It&#x27;s already off,&quot; Jomar said. It was 6:41. The encryption on the Finance share stopped. Nobody would ever know which program had been running inside that server, which account it used, or where it was connected. Those answers had lived in its memory, and memory forgets the moment the power goes. On the other side of the Finance office, Noel Ramirez was reaching for the power button of his own computer, FIN-WS-07. &quot;Sir Noel, wait,&quot; Mara said through the speakerphone. &quot;Leave it on. Don&#x27;t touch the keyboard. Just pull the network cable.&quot;</p>
+<p>He hesitated, then pulled the cable. Later the switch port was cut too, when Arnel finally isolated the Finance network at 7:55. Noel&#x27;s computer stayed on, its screen showing a spreadsheet with no data and a text file that began &quot;YOUR FILES ARE ENCRYPTED&quot;.</p>
+<h2>FRIDAY, 13 NOVEMBER · 8:05 PM</h2>
+<h3>The kit in the drawer</h3>
+<p>Mara arrived with the incident response kit she had assembled after the LMS case: a USB drive labeled IR-TOOLS, an empty evidence drive, evidence bags, a notebook and a pen that worked. She asked Jomar to stand beside her as a witness and to write down every time she said aloud.</p>
+<p>&quot;Why not install an antivirus and scan it?&quot; Jomar asked.</p>
+<p>&quot;Because anything we install changes the memory we are trying to keep,&quot; Mara said. &quot;The capture tool also changes it a little. So we run it from the USB, we write its output to the evidence drive, and we write down that we did it. Our own footprint goes into the report.&quot;</p>
+<p>At 8:14 PM she started the capture. Sixteen gigabytes of RAM, written to a single file. While the progress bar crawled, she compared the computer clock with the time on her phone: four seconds apart. She wrote that down too. At 8:29 the capture finished. At 8:41 she shut the computer down properly, so the disk could be imaged in the morning.</p>
+<p>Back at the ICT Office she computed the SHA-256 hash of the image and wrote the 64 characters on the acquisition record. Jomar signed under her name. &quot;From now on,&quot; she said, &quot;every copy we analyze must produce this same hash. If it does not, we are not looking at the same evidence.&quot;</p>
+<h2>SATURDAY, 14 NOVEMBER · 7:30 AM</h2>
+<h3>A process with the wrong parents</h3>
+<p>Mara opened the image with Volatility 3 on the forensic laptop. The first command listed every process that had existed in memory. Most were familiar. Then one line made her stop.</p>
+<p>PID Process Parent Path</p>
+<p>1044 svchost.exe services.exe (720) C:\Windows\system32\svchost.exe</p>
+<p>7788 svchost.exe powershell.exe (7316) C:\Users\nramirez\AppData\Roaming\Microsoft\</p>
+<p>Windows\svchost.exe</p>
+<p>Two processes with the same name. One started by the Windows service manager at boot, from the Windows folder. The other started at 3:47 PM by PowerShell, from a folder inside Noel&#x27;s user profile. A real svchost.exe never lives there.</p>
+<p>&quot;It is wearing the uniform,&quot; she told Dr. Aquino on the phone, &quot;but it came in through the wrong door.&quot; The PowerShell process itself had already exited, so Volatility could not show its command line. But memory does not tidy up after itself. A text search across the image found the command, still sitting in a corner of RAM: powershell.exe -nop -w hidden -enc, followed by a long block of Base64. Decoded, it was a short instruction to download a script from an outside address and then open a blank spreadsheet, so that Noel would see nothing strange.</p>
+<h2>SATURDAY, 14 NOVEMBER · 9:10 AM</h2>
+<h3>&quot;So it was not a bluff&quot;</h3>
+<p>The network plugin listed connections the computer had made, including ones that had already closed. Most went to the college&#x27;s own servers. Three went somewhere else: one to the address the script came from, a steady trickle to the same address over port 443, and a burst from a program called msupdate.exe to a different outside address, starting at 5:24 PM, almost an hour before the first file was encrypted.</p>
+<p>Atty. Lorna Sevilla, the Data Protection Officer, read the line twice. &quot;The ransom note says forty gigabytes were copied. Is that true?&quot;</p>
+<p>&quot;Memory tells me a program sent files out, from which folders, and when,&quot; Mara said. &quot;It cannot tell me how much. For that we need the firewall logs. And the folders were Payroll and the Registrar&#x27;s Scholarships share.&quot;</p>
+<p>&quot;Then the clock matters,&quot; Atty. Sevilla said. &quot;Personal data. Probably sensitive. I will start the assessment now.&quot;</p>
+<h2>SATURDAY, 14 NOVEMBER · 10:30 AM</h2>
+<h3>Red flags that were not</h3>
+<p>The last plugin looked for code injected into running programs. It flagged four places. Two were inside the fake svchost.exe, one starting with the letters MZ, the signature of a Windows program loaded where no program file should be. The other two were inside Excel and inside the web engine that Microsoft Teams uses.</p>
+<p>Jomar was ready to call all four malware. Mara shook her head. &quot;Programs that compile code while they run, like browsers and Teams, look like this all the time. A flag is a question, not an answer. I will mark those two as likely false positives and say why.&quot;</p>
+<p>Arnel leaned on the doorframe. &quot;Can you tell us what happened on FS-FIN-01?&quot;</p>
+<p>&quot;No,&quot; Mara said. &quot;Whatever ran on the server was in its memory, and the memory is gone. That is what the power button cost us.&quot; She closed the laptop. &quot;The workstation&#x27;s disk will tell us the rest. We image it this morning.&quot;</p>
+<h2>YOUR TURN — THINK ABOUT IT (ANSWER IN 3–5 SENTENCES EACH)</h2>
+<ol start="1"><li>Jomar powered off FS-FIN-01 and the encryption on the Finance share stopped. Was that a good decision, a bad one, or both? What was gained and what was lost?</li><li>Mara ran her capture tool from a USB drive and recorded it in her report. Why is &quot;our own footprint&quot; part of the evidence?</li><li>What made PID 7788 suspicious even though its name was a normal Windows process name? List two separate clues.</li><li>Memory could show where data went, but not how much. Which other evidence answers &quot;how much&quot;, and why does the DPO care?</li><li>Mara marked two of malfind&#x27;s four warnings as false positives. What is the risk of reporting every warning as malware? What is the risk of ignoring them?</li></ol>
+<h2>WORDS YOU WILL MEET THIS WEEK</h2>
+<p>Volatile data: information that disappears when power is lost: running processes, network connections, open files, encryption keys in RAM.</p>
+<p>Order of volatility: collect the most short-lived evidence first (CPU and memory before disk, disk before backups). See NIST SP 800-86 and RFC 3227.</p>
+<p>Memory image: a file containing a copy of a computer&#x27;s physical RAM at a moment in time. Volatility 3: an open-source framework that reads memory images; each analysis is a plugin, for example windows.pslist.</p>
+<p>Parent process (PPID): the process that started another one. Wrong parents are one of the strongest clues in memory triage.</p>
+<p>False positive: a warning that looks like an attack but is normal behavior.</p>
+<p>All people, accounts and organizations in this story are fictional.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Jomar held down the power button on FS-FIN-01 and the encryption stopped. What could never be recovered afterwards?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>Which program had been running on the server, the account it used and where it was connected</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The server&#x27;s event logs for that evening</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>The ransom note left in each folder</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>The encrypted files on the Finance share</span></button></li></ul><p class="why"><b>Why:</b> It was both a good decision and a bad one. It stopped the damage and destroyed the explanation: Mara could later say nothing at all about what had run on that server.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Two processes were named svchost.exe. What made PID 7788 suspicious?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>It used more memory than the other svchost.exe</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Its name was spelled slightly differently from the real one</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>It had been started before the operating system finished booting</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>Its parent was powershell.exe and it ran from a folder inside a user profile</span></button></li></ul><p class="why"><b>Why:</b> Two separate clues, either of which is enough to look twice. A real svchost.exe is started by services.exe and lives in C:\Windows\system32. This one wore the uniform but came through the wrong door.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">Mara ran her capture tool from a USB drive and wrote down that she had done so. Why does her own footprint belong in the report?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>It is required before evidence can be hashed</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>The capture tool itself changes memory, so the record must show what the examiner changed</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>It shows the capture was finished within the shift</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>It proves the USB drive was free of malware</span></button></li></ul><p class="why"><b>Why:</b> There is no way to read memory without touching it. Honest forensics does not pretend otherwise: it minimizes the change, records it, and lets the reader judge. The same principle drives the four-second clock difference she noted.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">Memory showed that a program had sent files out, from which folders and when. What could it not show, and where did that answer come from?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>When the attack started; the disk timeline</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>Which user was logged in; the LMS records</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>How much data left; the firewall logs</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Which files were encrypted; the backup catalog</span></button></li></ul><p class="why"><b>Why:</b> Each source answers its own question. Memory gave direction and timing; only the firewall could total the bytes — 2,469,606,195 of them — and that was the number the DPO needed.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">The malfind plugin flagged four locations. Mara marked two of them as likely false positives. Why?</p><ul><li><button class="opt" data-ok="1"><span class="k">A</span><span>Browsers and apps like Teams compile code while running, so they normally look this way</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The flags appeared after the memory capture had finished</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>Only flags inside system processes can be genuine</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Two flags is the expected maximum for a clean machine</span></button></li></ul><p class="why"><b>Why:</b> “A flag is a question, not an answer.” Reporting every warning as malware destroys the credibility of the report; ignoring them all misses the real one. Mara wrote down which she dismissed and why.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-12.html"><span class="lbl">Previous</span>Mara and the Friday Night Lock</a><a class="next" href="week-14.html"><span class="lbl">Next</span>Mara and the Shortcut That Was Not a Spreadsheet</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>

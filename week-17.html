@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 17 · Mara&#x27;s Casebook: Final Exam Study Guide</title>
+<meta name="description" content="Weeks 11–16 · One case, six skills · Practice questions with answers">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --surface:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e2dd;
+  --accent:#8a2f2f; --accent-soft:#f6eeee; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  :root{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a; --line:#2e3138;
+        --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+}}
+:root[data-theme="dark"]{--bg:#15161a; --surface:#1d1f24; --ink:#ececec; --muted:#9a9a9a;
+  --line:#2e3138; --accent:#e08585; --accent-soft:#2a2023; --shadow:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:19px/1.72 Georgia,"Iowan Old Style","Times New Roman",serif}
+.sans{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:38rem;margin:0 auto;padding:0 16px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+header.top a.home{font:600 14px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);
+ text-decoration:none;letter-spacing:.2px}
+header.top .sp{flex:1}
+header.top .wk{font:600 13px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#prog{height:3px;background:var(--accent);width:0}
+
+.hero{padding:46px 0 10px}
+.hero h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 6px}
+.eyebrow{font:600 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+
+ul.weeks{list-style:none;margin:26px 0 54px;padding:0;display:grid;gap:12px}
+ul.weeks a{display:block;background:var(--surface);border:1px solid var(--line);
+ border-radius:11px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+ul.weeks a:hover{border-color:var(--accent)}
+ul.weeks .n{font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--accent)}
+ul.weeks h2{font-size:1.18rem;margin:7px 0 4px;line-height:1.3}
+ul.weeks p{margin:0;color:var(--muted);font-size:.9rem;
+ font-family:"Segoe UI",system-ui,sans-serif}
+
+article{padding:34px 0 10px}
+article h1{font-size:2rem;line-height:1.22;margin:0 0 9px;letter-spacing:-.4px}
+article .sub{color:var(--muted);font-size:1.04rem;margin:0 0 4px}
+article .meta{color:var(--muted);font:14px/1.5 "Segoe UI",system-ui,sans-serif;
+ margin:14px 0 30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:38px 0 2px}
+article h3{font-size:1.16rem;font-style:italic;font-weight:400;color:var(--ink);
+ margin:4px 0 16px;line-height:1.35}
+article p{margin:0 0 1.15em}
+article ol{margin:0 0 1.3em;padding-left:1.45em}
+article li{margin-bottom:.5em}
+article .first{font-size:1.02em}
+
+nav.pn{display:flex;gap:10px;margin:48px 0 60px;padding-top:22px;border-top:1px solid var(--line)}
+nav.pn a{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;text-decoration:none;color:inherit;
+ font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+nav.pn a:hover{border-color:var(--accent)}
+nav.pn .lbl{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+ color:var(--muted);margin-bottom:3px}
+nav.pn a.next{text-align:right}
+nav.pn .sp{flex:1}
+
+section.quiz{margin:50px 0 0;padding:26px 0 0;border-top:1px solid var(--line);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+section.quiz h2{font:600 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:1.3px;
+ text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+section.quiz .note{background:var(--accent-soft);border-radius:9px;padding:12px 15px;
+ font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 22px}
+section.quiz .note b{display:block;margin-bottom:2px}
+.qq{border:1px solid var(--line);background:var(--surface);border-radius:11px;
+ padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qq .qn{font:600 11.5px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:1.1px;
+ text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.qq .qt{font-size:16px;line-height:1.5;margin:0 0 13px;font-weight:600}
+.qq ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.qq button.opt{display:flex;gap:10px;width:100%;text-align:left;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;
+ font:15px/1.45 inherit;color:inherit}
+.qq button.opt:hover:not(:disabled){border-color:var(--accent)}
+.qq button.opt:disabled{cursor:default}
+.qq button.opt .k{font-weight:700;color:var(--muted);flex:none;width:1.1em}
+.qq button.opt.right{border-color:#2e7d55;background:rgba(46,125,85,.10)}
+.qq button.opt.right .k{color:#2e7d55}
+.qq button.opt.wrong{border-color:#b4473f;background:rgba(180,71,63,.10)}
+.qq button.opt.wrong .k{color:#b4473f}
+.qq .why{display:none;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--accent);
+ background:var(--bg);border-radius:0 7px 7px 0;font-size:14.5px;line-height:1.6}
+.qq.done .why{display:block}
+.qq .why b{color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+ font-size:15px;color:var(--muted)}
+.score button{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:9px 16px;font:600 14px inherit;color:var(--ink);cursor:pointer}
+.score button:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;
+ color:var(--muted);font:13.5px/1.6 "Segoe UI",system-ui,sans-serif}
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1,article h1{font-size:1.72rem}
+  .hero{padding-top:32px}
+}
+@media print{header.top,nav.pn,#prog{display:none}body{background:#fff;color:#000}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html">SEC&nbsp;103 &middot; Readings</a><span class="sp"></span><span class="wk">Week 17</span></div></header>
+<div id="prog"></div>
+<div class="wrap">
+<article><p class="eyebrow">Week 17</p><h1>Mara&#x27;s Casebook: Final Exam Study Guide</h1><p class="sub">Weeks 11–16 · One case, six skills · Practice questions with answers</p><p class="meta">1,391 words &middot; about 8 minutes to read</p><h2>HOW TO USE THIS GUIDE (SELF-PACED, ABOUT 2 HOURS)</h2>
+<ol start="1"><li>Read one week&#x27;s page, then close it and write its five ideas from memory.</li><li>Re-open your lab workbook for that week and check one finding against the evidence.</li><li>Do the 25 practice questions without looking. Check the answers at the end. Re-study every week where you missed two or more.</li><li>Then do the Practice Practical (W17PracticePractical.docx) under time: 90 minutes.</li></ol>
+<h2>Week 11 · IR Governance and Case Management</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>Phishing at South Bridge LMS; a password reset without session revocation; a class list sent to an attacker. Three days of evidence in a group chat and nobody in charge.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>An incident needs one owner, one record, one clock (the case).</li><li>Severity = impact + scope; personal data raises it.</li><li>Observables vs IOCs: an IOC points to the attacker; victim data and internal IPs are not IOCs.</li><li>Awareness for the 72-hour rule is when staff knew or reasonably believed, not when the DPO heard.</li><li>TLP and PAP control who sees and who may act.</li></ol>
+<p>Terms: case, observable, IOC, TLP, PAP, RACI, CSF 2.0 (DE, RS, RC), NIST SP 800-61 Rev. 3 You should be able to: build a case record, timeline, task list and RACI; defend an awareness time.</p>
+<h2>Week 12 · IR Playbook Design</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>Friday-night ransomware: 77 minutes spent deciding who could decide; 8 minutes to isolate. Immutable backup saved payroll.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>Plan sets authority; playbook sets the sequence for one incident type; runbook sets the keystrokes.</li><li>Decision points need criteria, a decider, a backup decider and a time limit.</li><li>Isolate first; power off only under written criteria.</li><li>No contact, no payment by default; only the top authority reviews with counsel.</li><li>Test with a tabletop; a Gap is a finding, not a failure.</li></ol>
+<p>Terms: playbook, decision point, escalation, inject, tabletop, holding statement You should be able to: write a decision point and a communication-matrix row; score a tabletop inject.</p>
+<h2>Week 13 · Volatile Memory Forensics</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>Memory of FIN-WS-07 captured at 20:14; a fake svchost.exe started by PowerShell; exfiltration by a renamed rclone; FS-FIN-01 memory lost at 18:41.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>Order of volatility: memory before disk.</li><li>Document acquisition: tool, time, witness, hash, footprint.</li><li>Find malware by parent, path, timing, command line; names are free to copy.</li><li>Volatility times are UTC; convert to UTC+8.</li><li>malfind hits need context; JIT engines cause false positives. Terms: volatile data, memory image, pslist/pstree/cmdline/netscan/malfind, PPID, false positive You should be able to: spot a wrong parent or path, decode -enc text safely, classify a network connection.</li></ol>
+<h2>Week 14 · Disk Forensics and Evidence Handling</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>A write-blocked image; a .lnk disguised as .xlsx; deleted a.ps1 and winupd.exe recovered; 2,469,606,195 bytes measured; a custody gap recorded honestly.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>Write blocker + hash before examination.</li><li>Chain of custody records every transfer, including mistakes.</li><li>Deleted files survive until overwritten; FAT keeps no deletion time.</li><li>A program in memory and its file on disk hash differently; share disk hashes.</li><li>Measure impact with logs; label attacker claims as claims.</li></ol>
+<p>Terms: forensic image, write blocker, chain of custody, unallocated space, extension mismatch, GiB vs GB</p>
+<p>You should be able to: verify a hash, write a custody row, interpret artifacts, merge a timeline.</p>
+<h2>Week 15 · Post-Incident Analysis and Threat Intelligence</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>A blameless review finds conditions, not culprits; 31 IOC candidates validated; a MISP event shared at TLP:AMBER; a sighting 17 hours later.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>Root cause is a condition the organization controls.</li><li>Separate root cause, contributing factors and luck.</li><li>Corrective actions are SMART with one owner.</li><li>Share useful indicators; never personal, internal or innocent third-party data.</li><li>to_ids only for values safe to alert on automatically.</li></ol>
+<p>Terms: root cause, five whys, SMART, MISP event/attribute/tag/sighting, to_ids, Pyramid of Pain, TLP 2.0 You should be able to: run five whys, decide share/to_ids for an IOC, write a corrective action.</p>
+<h2>Week 16 · Privacy Compliance and Cyber-Crisis Management</h2>
+<h2>THE STORY IN TWO LINES</h2>
+<p>530 people behind 2.3 GiB; an unread AI alert; a notification filed in 48 hours; notices that must reach minors and families without signal.</p>
+<h3>Five ideas to remember</h3>
+<ol start="1"><li>Notifiable when SPI or fraud-enabling data, acquired (or reasonably believed), real risk of serious harm.</li><li>NPC and data subjects within 72 hours of knowledge or reasonable belief; full report within 5 days.</li><li>Notification content: nature, data involved, measures, DPO contact.</li><li>Inclusive notification: channels, languages, accessibility, guardians, no stigma.</li><li>Executive decisions follow the playbook; detection only works if someone owns it. Terms: PIC, SPI (RA 10173 Sec. 3(l)), data subject, DBNMS, holding statement, after-action review, differential impact</li></ol>
+<p>You should be able to: assess notifiability, set the clock, draft notification content and a gender-fair notice.</p>
+<h3>Practice questions (answer without notes)</h3>
+<ol start="1"><li>Name the three things Week 11 said every incident needs.</li><li>Is a student&#x27;s file name in an exfiltration log an IOC? Why?</li><li>A help-desk ticket says &quot;phishing reported&quot; on Thursday; on Monday a Registrar staff member realizes a class list went to a compromised account. Which moment starts the 72-hour clock?</li><li>Give the four parts of a good decision point.</li><li>Why isolate before powering off?</li><li>Who decides whether to contact attackers in the SBC playbook?</li><li>List the order of volatility from most to least volatile (four levels).</li><li>A Volatility time reads 2026-11-13 09:24:10 UTC. What is it in PHT?</li><li>Give two clues that PID 7788 was not a real svchost.exe.</li></ol>
+<p>10.Why did cmdline show &quot;not valid&quot; for PowerShell, and where was the command found instead? 11.What do -nop, -w hidden and -enc mean?</p>
+<p>12.Name one malfind false-positive source.</p>
+<p>13.What does a write blocker prevent?</p>
+<p>14.Why keep a custody gap on the form if the hash still matches? 15.On FAT, can you tell when a file was deleted?</p>
+<p>16.Why do the disk and memory hashes of the same program differ, and which do you share? 17.2,469,606,195 bytes is about how many GiB?</p>
+<p>18.&quot;The clerk clicked a link.&quot; Why is this not a root cause?</p>
+<p>19.Write one SMART corrective action for the gateway.</p>
+<p>20.Should the real supplier&#x27;s domain go into MISP? Why?</p>
+<p>21.When is to_ids = No appropriate for a value you still share?</p>
+<p>22.Which TLP label fits a sanitized event for a sharing group of colleges? 23.Name three categories of SPI under RA 10173 present in this case. 24.What four things must a data-subject notice contain?</p>
+<p>25.Give two ways to reach scholarship grantees without reliable internet. Answers</p>
+<ol start="1"><li>One owner, one record (the case), one clock.</li><li>No. It is victim data: track it, do not block it, never share it.</li><li>Monday, when the staff member had reasonable belief that personal data reached an unauthorized person (W11: 08:40).</li><li>Criteria, a decider, a backup decider, a time limit.</li><li>Isolation stops spread but keeps memory evidence; power-off destroys volatile evidence and can damage files.</li><li>The President, with counsel (D3: default no contact, no payment).</li><li>CPU/cache → memory → disk → remote logs/backups.</li></ol>
+<h2>8. 17:24:10 PHT.</h2>
+<ol start="9"><li>Parent was powershell.exe (not services.exe); path in AppData\Roaming (not System32); started 15:47, not at boot; session 1.</li></ol>
+<p>10.The process had exited; text survived in memory and was found with strings (E13-9). 11.No profile; hidden window; Base64-encoded (UTF-16LE) command. 12.Just-in-time code in browsers/WebView2 (Teams), Excel or .NET. 13.Any write to the original drive.</p>
+<p>14.Honesty and admissibility: hiding it is worse; record, re-hash, fix the rule. 15.No. FAT keeps no deletion time.</p>
+<p>16.Windows relocates and modifies a program when it loads it; share the disk hash. 17.About 2.30 GiB (2.47 GB).</p>
+<p>18.It names a person, not a condition the college controls; ask why the email could do harm. 19.e.g., &quot;Email Admin blocks .lnk/.iso/.js inside archives by 11 Dec 2026; a zipped .lnk test email is quarantined.&quot;</p>
+<p>20.No. It is an innocent, impersonated third party.</p>
+<p>21.Context values that could cause false alarms: legitimate tools (rclone hash), shared services, generic subjects.</p>
+<p>22.TLP:AMBER (or AMBER+STRICT if only the receiving organizations&#x27; own staff may see it). 23.Government-issued identifiers; ethnic origin (IP affiliation); health (PWD); age; education records. 24.Nature of the breach; personal data involved; measures taken (and to reduce harm); DPO name and contact.</p>
+<p>25.SMS or calls; printed letters through the LGU or barangay scholarship office; contact through parents or guardians.</p>
+<p>Sources: course modules Weeks 11–16; NIST SP 800-61 Rev. 3; NIST SP 800-86; RA 10173; NPC Circular 16-03.</p></article><section class="quiz"><h2>Check yourself</h2><div class="note"><b>Practice only — nothing here is recorded.</b>Your answers stay in this page and are not sent anywhere, not even to your instructor. Answer honestly, read the explanation even when you are right, and come back to the story for anything you miss. The graded quiz for this week is a separate activity in TULAY.</div><div class="qq" data-done="0"><p class="qn">Question 1 of 5</p><p class="qt">Across the whole case, what does a well-run incident record give you that scattered evidence cannot?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>One backup, one restore, one test</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>One owner, one record, one clock</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>One notification, one regulator, one deadline</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>One analyst, one tool, one conclusion</span></button></li></ul><p class="why"><b>Why:</b> Week 11&#x27;s lesson carries the series. Three days of evidence across a mail server, an LMS, a proxy, two tickets and a group chat was not a tooling problem — it was the absence of a case.</p></div><div class="qq" data-done="0"><p class="qn">Question 2 of 5</p><p class="qt">Order of volatility tells you to collect evidence in which sequence?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>Disk before memory, and backups before either</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>Memory before disk, and disk before backups</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>Whatever the fastest tool can capture first</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>Logs first, then memory, then disk</span></button></li></ul><p class="why"><b>Why:</b> The most short-lived evidence goes first, because it is the evidence you cannot come back for. FS-FIN-01 is the series&#x27; demonstration of what happens when that order is reversed.</p></div><div class="qq" data-done="0"><p class="qn">Question 3 of 5</p><p class="qt">Which of these is an indicator of compromise that is useful to share?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>The hash taken from a memory dump</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>The name and student number of an affected scholar</span></button></li><li><button class="opt" data-ok="1"><span class="k">C</span><span>A domain or address controlled by the attacker</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>An internal IP address from the college network</span></button></li></ul><p class="why"><b>Why:</b> An IOC points to the attacker. Victim data and internal addresses identify your own people and network, and a memory hash matches nothing on anyone else&#x27;s systems — the distinction Mara worked through value by value in Week 15.</p></div><div class="qq" data-done="0"><p class="qn">Question 4 of 5</p><p class="qt">A college realizes on Saturday that personal data left its network on Friday evening. When does the 72-hour clock start?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>When the forensic report is complete</span></button></li><li><button class="opt" data-ok="1"><span class="k">B</span><span>When it knew or reasonably believed the breach had happened</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>When the data actually left the network</span></button></li><li><button class="opt" data-ok="0"><span class="k">D</span><span>When the affected people are notified</span></button></li></ul><p class="why"><b>Why:</b> Knowledge or reasonable belief, not certainty and not completion. This is why both the 5:31 PM alert and the 6:31 PM discovery were written into the record.</p></div><div class="qq" data-done="0"><p class="qn">Question 5 of 5</p><p class="qt">How is the severity of an incident assessed?</p><ul><li><button class="opt" data-ok="0"><span class="k">A</span><span>By the number of systems that are offline</span></button></li><li><button class="opt" data-ok="0"><span class="k">B</span><span>By the size of the ransom demanded</span></button></li><li><button class="opt" data-ok="0"><span class="k">C</span><span>By how long the investigation is expected to take</span></button></li><li><button class="opt" data-ok="1"><span class="k">D</span><span>Impact combined with scope, raised when personal data is involved</span></button></li></ul><p class="why"><b>Why:</b> Impact and scope together, with personal data pushing it higher — which is what moved the Friday night case from a Finance problem to a matter for the DPO, the President and the regulator.</p></div><div class="score"><span id="sc">Answered 0 of 5</span><button id="rs" type="button">Start over</button></div></section><nav class="pn"><a class="prev" href="week-16.html"><span class="lbl">Previous</span>Mara and the Seventy-Two Hours</a><a class="next" href="week-18.html"><span class="lbl">Next</span>Mara and the Report on the Table</a></nav>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById("prog");
+  if(!bar) return;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+"%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".qq"));
+  if(!cards.length) return;
+  var sc=document.getElementById("sc"), rs=document.getElementById("rs");
+  function tally(){
+    var done=cards.filter(function(c){return c.dataset.done==="1";}).length;
+    var right=cards.filter(function(c){return c.dataset.right==="1";}).length;
+    sc.textContent = done ? ("Answered "+done+" of "+cards.length+" \u00b7 "+right+" correct")
+                          : ("Answered 0 of "+cards.length);
+  }
+  cards.forEach(function(card){
+    card.querySelectorAll("button.opt").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(card.dataset.done==="1") return;
+        card.dataset.done="1"; card.classList.add("done");
+        var ok=b.dataset.ok==="1";
+        card.dataset.right= ok ? "1" : "0";
+        b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll("button.opt").forEach(function(x){
+          x.disabled=true;
+          if(x.dataset.ok==="1") x.classList.add("right");
+        });
+        tally();
+      });
+    });
+  });
+  rs.addEventListener("click",function(){
+    cards.forEach(function(card){
+      card.dataset.done="0"; delete card.dataset.right; card.classList.remove("done");
+      card.querySelectorAll("button.opt").forEach(function(x){
+        x.disabled=false; x.classList.remove("right","wrong");
+      });
+    });
+    tally();
+    cards[0].scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  tally();
+})();
+</script>
+</body></html>
